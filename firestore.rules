@@ -1,0 +1,12 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // SkyWatch user profiles: users/{uid}
+    // Authenticated users may only read and modify their own document.
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // No other collections are accessible in Phase 2.
+  }
+}

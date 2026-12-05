@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "434757478474",
+    "project_id": "skywatch-e5578",
+    "storage_bucket": "skywatch-e5578.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:434757478474:android:94f9a54d6e59a511c55eb3",
+        "android_client_info": {
+          "package_name": "com.asaadrami.skywatch"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "434757478474-t1n28lkb96vk0oh4lmknj5r21u7n65dv.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.asaadrami.skywatch",
+            "certificate_hash": "4e7a7c1bb4a374962543f89bc17b83126c1f643e"
+          }
+        },
+        {
+          "client_id": "434757478474-aso3bno1sfhljn43bhk3nhcv3eue3mug.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyATdzG-No88d4rQCCQZK1aGTWhPZRpS7Gg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "434757478474-aso3bno1sfhljn43bhk3nhcv3eue3mug.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

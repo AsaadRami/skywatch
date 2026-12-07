@@ -1,0 +1,16 @@
+# Render Blueprint — SkyWatch OpenSky CORS proxy (free plan).
+# Deploy via Render Dashboard -> New -> Blueprint -> connect this repo,
+# or create a Web Service manually with the same settings (see
+# tools/render_proxy/README.md).
+services:
+  - type: web
+    name: skywatch-opensky-proxy
+    runtime: node
+    plan: free
+    rootDir: tools/render_proxy
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production

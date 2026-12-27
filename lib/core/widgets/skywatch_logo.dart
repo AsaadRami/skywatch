@@ -2,88 +2,69 @@ import 'package:flutter/material.dart';
 
 import 'package:skywatch/app/theme/app_colors.dart';
 
-/// SkyWatch brand mark built entirely from Flutter widgets.
-///
-/// A gradient roundel with a central aircraft and concentric radar rings.
 class SkyWatchLogo extends StatelessWidget {
   const SkyWatchLogo({super.key, this.size = 96, this.showGlow = true});
-
-  /// Overall diameter of the logo in logical pixels.
   final double size;
-
-  /// Whether to paint a soft accent glow behind the mark.
   final bool showGlow;
-
   @override
-  Widget build(BuildContext context) {
-    final ring = size * 0.16;
-    return SizedBox(
-      width: size,
-      height: size,
-      child: Stack(
-        alignment: Alignment.center,
-        children: <Widget>[
-          if (showGlow)
-            Container(
-              width: size,
-              height: size,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: RadialGradient(
-                  colors: <Color>[
-                    AppColors.accent.withValues(alpha: 0.22),
-                    AppColors.primary.withValues(alpha: 0.0),
-                  ],
-                ),
-              ),
-            ),
-          // Outer radar ring.
-          Container(
-            width: size,
-            height: size,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: AppColors.accent.withValues(alpha: 0.25),
-                width: 1.5,
-              ),
-            ),
-          ),
-          // Inner radar ring.
-          Container(
-            width: size - ring,
-            height: size - ring,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: AppColors.primary.withValues(alpha: 0.35),
-                width: 1.5,
-              ),
-            ),
-          ),
-          // Gradient roundel.
-          Container(
-            width: size - ring * 1.6,
-            height: size - ring * 1.6,
-            decoration: const BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: AppColors.accentGradient,
-              boxShadow: <BoxShadow>[
-                BoxShadow(
-                  color: Color(0x5500D4FF),
-                  blurRadius: 18,
-                  spreadRadius: 1,
-                ),
-              ],
-            ),
-            child: Icon(
-              Icons.flight,
-              color: AppColors.onPrimary,
-              size: size * 0.42,
-            ),
-          ),
-        ],
-      ),
+  Widget build(BuildContext context) =>
+      CustomPaint(size: Size.square(size), painter: _VectorMark(showGlow));
+}
+
+class _VectorMark extends CustomPainter {
+  const _VectorMark(this.orbit);
+  final bool orbit;
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width / 100);
+    final pen = Paint()..color = AppColors.accent;
+    if (orbit) {
+      pen
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5;
+      for (final r in [38.0, 48.0]) {
+        canvas.drawArc(
+          Rect.fromCircle(center: const Offset(50, 50), radius: r),
+          -.25,
+          4.92,
+          false,
+          pen..color = AppColors.accent.withValues(alpha: r == 38 ? .42 : .18),
+        );
+      }
+      canvas.drawCircle(
+        const Offset(12, 50),
+        3,
+        pen..style = PaintingStyle.fill,
+      );
+      canvas.translate(7, 7);
+      canvas.scale(.86);
+    }
+    canvas.drawPath(
+      Path()
+        ..moveTo(96, 4)
+        ..lineTo(62, 94)
+        ..lineTo(46, 56)
+        ..close(),
+      pen..color = AppColors.accent,
+    );
+    canvas.drawPath(
+      Path()
+        ..moveTo(87, 3)
+        ..lineTo(38, 50)
+        ..lineTo(3, 37)
+        ..close(),
+      pen..color = Colors.white,
+    );
+    canvas.drawPath(
+      Path()
+        ..moveTo(35, 60)
+        ..lineTo(41, 73)
+        ..lineTo(13, 89)
+        ..close(),
+      pen..color = AppColors.accent,
     );
   }
+
+  @override
+  bool shouldRepaint(_VectorMark oldDelegate) => orbit != oldDelegate.orbit;
 }

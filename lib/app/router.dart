@@ -9,6 +9,14 @@ import 'package:skywatch/features/authentication/presentation/providers/auth_pro
 import 'package:skywatch/features/authentication/presentation/screens/forgot_password_screen.dart';
 import 'package:skywatch/features/authentication/presentation/screens/login_screen.dart';
 import 'package:skywatch/features/authentication/presentation/screens/sign_up_screen.dart';
+import 'package:skywatch/features/flight_tracking/presentation/screens/area_picker_screen.dart';
+import 'package:skywatch/features/flight_tracking/presentation/screens/aviation_glossary_screen.dart';
+import 'package:skywatch/features/flight_tracking/presentation/screens/favourite_areas_screen.dart';
+import 'package:skywatch/features/flight_tracking/presentation/screens/followed_flights_screen.dart';
+import 'package:skywatch/features/flight_tracking/presentation/screens/statistics_screen.dart';
+import 'package:skywatch/features/profile/presentation/screens/profile_screen.dart';
+import 'package:skywatch/features/flight_tracking/presentation/screens/flight_details_screen.dart';
+import 'package:skywatch/features/flight_tracking/presentation/screens/flights_list_screen.dart';
 import 'package:skywatch/features/home/presentation/screens/home_screen.dart';
 import 'package:skywatch/features/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:skywatch/features/splash/presentation/screens/splash_screen.dart';
@@ -21,6 +29,17 @@ abstract final class AppRoutes {
   static const String signUp = '/signup';
   static const String forgotPassword = '/forgot-password';
   static const String home = '/home';
+  static const String flightsList = '/flights';
+  static const String areaPicker = '/area-picker';
+  static const String followedFlights = '/followed-flights';
+  static const String statistics = '/statistics';
+  static const String glossary = '/glossary';
+  static const String favouriteAreas = '/favourite-areas';
+  static const String profile = '/profile';
+
+  /// Flight Details route for an ICAO24 address, e.g. `/flight/abc123`.
+  static String flightDetailsPath(String icao24) =>
+      '/flight/${Uri.encodeComponent(icao24)}';
 }
 
 /// Provides the app-wide [GoRouter].
@@ -86,6 +105,47 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.home,
         name: 'home',
         builder: (context, state) => const HomeScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.flightsList,
+        name: 'flightsList',
+        builder: (context, state) => const FlightsListScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.areaPicker,
+        name: 'areaPicker',
+        builder: (context, state) => const AreaPickerScreen(),
+      ),
+      GoRoute(
+        path: '/flight/:icao24',
+        name: 'flightDetails',
+        builder: (context, state) =>
+            FlightDetailsScreen(icao24: state.pathParameters['icao24'] ?? ''),
+      ),
+      GoRoute(
+        path: AppRoutes.followedFlights,
+        name: 'followedFlights',
+        builder: (context, state) => const FollowedFlightsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.statistics,
+        name: 'statistics',
+        builder: (context, state) => const StatisticsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.glossary,
+        name: 'glossary',
+        builder: (context, state) => const AviationGlossaryScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.favouriteAreas,
+        name: 'favouriteAreas',
+        builder: (context, state) => const FavouriteAreasScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.profile,
+        name: 'profile',
+        builder: (context, state) => const ProfileScreen(),
       ),
     ],
   );

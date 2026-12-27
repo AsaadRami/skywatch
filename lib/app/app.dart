@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:skywatch/core/constants/app_constants.dart';
+import '../features/flight_tracking/presentation/providers/cloud_library.dart';
 import 'router.dart';
 import 'theme/app_theme.dart';
 
@@ -14,6 +15,7 @@ class SkyWatchApp extends ConsumerWidget {
     final router = ref.watch(routerProvider);
 
     return MaterialApp.router(
+      scaffoldMessengerKey: libraryMessenger,
       title: AppConstants.appName,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.dark,

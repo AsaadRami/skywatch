@@ -60,7 +60,7 @@ abstract final class AppTheme {
         backgroundColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
-        centerTitle: true,
+        centerTitle: false,
         foregroundColor: AppColors.primaryText,
         titleTextStyle: AppTextStyles.titleLarge,
       ),
@@ -113,7 +113,7 @@ abstract final class AppTheme {
           elevation: 0,
           minimumSize: const Size.fromHeight(AppSpacing.buttonHeight),
           padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.xl,
+            horizontal: AppSpacing.md,
             vertical: AppSpacing.md,
           ),
           shape: RoundedRectangleBorder(
@@ -129,7 +129,7 @@ abstract final class AppTheme {
           disabledBackgroundColor: AppColors.disabled,
           minimumSize: const Size.fromHeight(AppSpacing.buttonHeight),
           padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.xl,
+            horizontal: AppSpacing.md,
             vertical: AppSpacing.md,
           ),
           shape: RoundedRectangleBorder(
@@ -144,7 +144,7 @@ abstract final class AppTheme {
           side: const BorderSide(color: AppColors.border, width: 1.2),
           minimumSize: const Size.fromHeight(AppSpacing.buttonHeight),
           padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.xl,
+            horizontal: AppSpacing.md,
             vertical: AppSpacing.md,
           ),
           shape: RoundedRectangleBorder(

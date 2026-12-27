@@ -1,0 +1,15 @@
+# SkyWatch — Netlify configuration.
+# Only the OpenSky proxy Edge Function is configured here; there is no
+# dashboard site build in this repo yet (Flutter web is built separately),
+# so no [build] command is declared. Deploying the proxy alone:
+
+# Route the exact proxy path (query string, incl. ?url=, is preserved
+# by Netlify routing and reaches the function untouched).
+[[edge_functions]]
+  path = "/opensky-proxy"
+  function = "opensky-proxy"
+
+# Diagnostic path: /opensky-proxy/diag
+[[edge_functions]]
+  path = "/opensky-proxy/*"
+  function = "opensky-proxy"

@@ -7,9 +7,12 @@ import 'package:skywatch/core/services/shared_preferences_service.dart';
 import 'package:skywatch/features/authentication/domain/entities/user_profile.dart';
 import 'package:skywatch/features/authentication/presentation/providers/auth_providers.dart';
 import 'package:skywatch/features/authentication/presentation/screens/login_screen.dart';
+import 'package:skywatch/features/flight_tracking/domain/repositories/flights_repository.dart';
+import 'package:skywatch/features/flight_tracking/presentation/providers/flights_providers.dart';
 import 'package:skywatch/features/home/presentation/screens/home_screen.dart';
 
 import '../fakes/fake_auth_repository.dart';
+import '../fakes/fake_flights_repository.dart';
 import '../fakes/fake_user_profile_repository.dart';
 
 void main() {
@@ -37,6 +40,12 @@ void main() {
           sharedPreferencesProvider.overrideWithValue(sharedPreferences),
           authRepositoryProvider.overrideWithValue(fakeAuth),
           userProfileRepositoryProvider.overrideWithValue(fakeProfile),
+          // Phase 3: Home now hosts the Live Map; fake flight data so no
+          // real OpenSky request is attempted in tests.
+          flightsRepositoryProvider.overrideWithValue(FakeFlightsRepository()),
+          flightsConfigProvider.overrideWithValue(
+            const FlightsConfig(autoRefresh: false),
+          ),
         ],
         child: const SkyWatchApp(),
       ),
@@ -52,7 +61,7 @@ void main() {
     expect(find.text('Test Pilot'), findsWidgets);
 
     // Logout.
-    await tester.tap(find.text('Logout'));
+    await tester.tap(find.byTooltip('Logout'));
     await tester.pump();
     await tester.pumpAndSettle();
 

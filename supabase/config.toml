@@ -1,0 +1,12 @@
+# SkyWatch Supabase project configuration (minimal — Edge Functions only).
+# Full `supabase init` also generates API/db sections; they are not needed
+# to deploy functions. Project ref is provided at deploy time via
+# `supabase link --project-ref <ref>` or `--project-ref` on deploy commands.
+
+project_id = "skywatch"
+
+# The OpenSky proxy is a public, read-only forwarder to a public API with a
+# strict host allowlist. It must be callable from the Flutter web build
+# WITHOUT any key (never the service-role key), hence verify_jwt = false.
+[functions.opensky-proxy]
+verify_jwt = false

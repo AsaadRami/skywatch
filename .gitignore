@@ -60,3 +60,13 @@ credentials.json
 *.key
 .firebaserc
 /android/build/
+
+functions/node_modules/
+
+# Local Netlify folder
+.netlify
+/android/.kotlin/
+/supabase/.temp/
+
+# Local handoff folder contains an extracted copy and build artifacts
+/SkyWatch-Delivery/

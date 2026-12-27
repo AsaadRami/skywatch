@@ -80,42 +80,15 @@ class _AnimatedIcon extends StatelessWidget {
       curve: Curves.easeOutBack,
       builder: (context, scale, child) =>
           Transform.scale(scale: scale, child: child),
-      child: Container(
-        width: size + AppSpacing.xxl,
-        height: size + AppSpacing.xxl,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: AppColors.surfaceGradient,
-          border: Border.all(color: AppColors.border),
-          boxShadow: <BoxShadow>[
-            BoxShadow(
-              color: AppColors.accent.withValues(alpha: 0.12),
-              blurRadius: 24,
-              spreadRadius: 1,
-            ),
-          ],
-        ),
-        child: Stack(
-          alignment: Alignment.center,
-          children: <Widget>[
-            // Accent halo ring.
-            Container(
-              width: size + AppSpacing.lg,
-              height: size + AppSpacing.lg,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(
-                  color: AppColors.accent.withValues(alpha: 0.18),
-                  width: 1.5,
-                ),
-              ),
-            ),
-            Icon(
-              _iconDataFor(icon),
-              size: size * 0.62,
-              color: AppColors.accent,
-            ),
-          ],
+      child: CustomPaint(
+        painter: const _Scope(),
+        child: SizedBox.square(
+          dimension: size * 1.95,
+          child: Icon(
+            _iconDataFor(icon),
+            size: size * .65,
+            color: AppColors.accent,
+          ),
         ),
       ),
     );
@@ -137,4 +110,45 @@ class _AnimatedIcon extends StatelessWidget {
         return Icons.insights;
     }
   }
+}
+
+class _Scope extends CustomPainter {
+  const _Scope();
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.translate(size.width / 2, size.height / 2);
+    final radius = size.width / 2;
+    final pen = Paint()
+      ..color = AppColors.border
+      ..style = PaintingStyle.stroke;
+    for (final scale in [.51, .74, .98]) {
+      canvas.drawCircle(Offset.zero, radius * scale, pen);
+    }
+    for (var i = 0; i < 60; i++) {
+      canvas.drawLine(
+        Offset(0, radius),
+        Offset(0, radius - (i % 5 == 0 ? 9 : 3)),
+        pen..color = i % 5 == 0 ? AppColors.secondaryText : AppColors.border,
+      );
+      canvas.rotate(.104719755);
+    }
+    canvas.drawArc(
+      Rect.fromCircle(center: Offset.zero, radius: radius * .74),
+      -2.5,
+      1.8,
+      false,
+      pen
+        ..color = AppColors.accent
+        ..strokeWidth = 2,
+    );
+    canvas.drawCircle(
+      Offset(radius * .566, -radius * .477),
+      4,
+      pen..style = PaintingStyle.fill,
+    );
+    canvas.drawCircle(Offset(-radius * .41, radius * .30), 3, pen);
+  }
+
+  @override
+  bool shouldRepaint(_Scope oldDelegate) => false;
 }

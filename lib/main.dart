@@ -6,6 +6,8 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app/app.dart';
+import 'features/authentication/presentation/providers/auth_providers.dart';
+import 'features/flight_tracking/presentation/providers/cloud_library.dart';
 import 'core/services/shared_preferences_service.dart';
 import 'firebase_options.dart';
 
@@ -35,6 +37,9 @@ Future<void> main() async {
   runApp(
     ProviderScope(
       overrides: [
+        libraryOwnerProvider.overrideWith(
+          (ref) => ref.watch(currentUserProvider)?.uid,
+        ),
         sharedPreferencesProvider.overrideWithValue(sharedPreferences),
       ],
       child: const SkyWatchApp(),
